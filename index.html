@@ -555,6 +555,15 @@ footer{padding:64px 0 0}
   },{threshold:.15});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 
+  // Meta Pixel: track a Lead event whenever someone clicks through to
+  // WhatsApp (the floating button or any in-page WhatsApp link). Only
+  // fires if fbq has actually loaded, i.e. cookies were accepted.
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.fbq){ fbq('track','Lead'); }
+    });
+  });
+
   // logo marquee &mdash; rebuild with just enough repeats so each half is wider than
   // the viewport. Without this, on wide screens the two static copies run out
   // before the loop wraps, leaving a blank gap that reads as the strip "breaking".

@@ -188,6 +188,15 @@ footer{padding:36px 0 100px;border-top:1px solid var(--line)}
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } });
   },{threshold:.15});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
+
+  // Meta Pixel: track a Lead event whenever someone clicks through to
+  // WhatsApp (the floating button or any in-page WhatsApp link). Only
+  // fires if fbq has actually loaded, i.e. cookies were accepted.
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.fbq){ fbq('track','Lead'); }
+    });
+  });
 })();
 </script>
 

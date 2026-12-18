@@ -419,6 +419,15 @@ footer{padding:64px 0 0}
   },{threshold:.15});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});
 
+  // Meta Pixel: track a Lead event whenever someone clicks through to
+  // WhatsApp (the floating button or any in-page WhatsApp link). Only
+  // fires if fbq has actually loaded, i.e. cookies were accepted.
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.fbq){ fbq('track','Lead'); }
+    });
+  });
+
   // #contact is the last anchorable section before the footer, so on tall
   // viewports there isn't enough page left below it for the browser to
   // scroll it flush under the fixed header. Give the footer just enough
